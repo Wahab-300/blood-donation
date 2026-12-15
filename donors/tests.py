@@ -38,7 +38,7 @@ class DonorModelTests(TestCase):
 
 class DonorViewTests(TestCase):
     def setUp(self):
-        User.objects.create_user("tester", password="pass12345!")
+        User.objects.create_user("tester", password="pass12345!", is_staff=True)
 
     def login(self):
         self.client.login(username="tester", password="pass12345!")
@@ -93,3 +93,26 @@ class DonorViewTests(TestCase):
         )
         self.assertEqual(Donor.objects.count(), 0)
         self.assertContains(response, "Please describe the disease.")
+
+    def test_public_page_open_to_everyone(self):
+        make_donor()
+        response = self.client.get(reverse("donors:public"))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Ali Khan")
+        self.assertNotContains(response, "03001234567")
+
+    def test_public_page_hides_donors_with_disease(self):
+        make_donor(
+            name="Sick Donor",
+            cell="03111111111",
+            has_disease=True,
+            disease_details="Flu",
+        )
+        response = self.client.get(reverse("donors:public"))
+        self.assertNotContains(response, "Sick Donor")
+
+    def test_non_staff_cannot_manage(self):
+        User.objects.create_user("normal", password="pass12345!")
+        self.client.login(username="normal", password="pass12345!")
+        response = self.client.get(reverse("donors:list"))
+        self.assertEqual(response.status_code, 403)

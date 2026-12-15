@@ -13,25 +13,33 @@
 <body>
     <nav class="navbar navbar-dark navbar-brand-custom py-3">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="{% url 'donors:list' %}">
+            <a class="navbar-brand fw-bold" href="{% url 'donors:public' %}">
                 <i class="bi bi-droplet-fill me-2"></i>LifeLine Blood Bank
             </a>
-            {% if user.is_authenticated %}
             <div class="d-flex align-items-center gap-2">
-                <span class="text-white-50 small d-none d-md-inline">
-                    <i class="bi bi-person-circle me-1"></i>{{ user.username }}
-                </span>
-                <a class="btn btn-light btn-sm rounded-pill px-3 fw-semibold" href="{% url 'donors:create' %}">
-                    <i class="bi bi-plus-lg"></i> Add Donor
-                </a>
-                <form method="post" action="{% url 'logout' %}" class="m-0">
-                    {% csrf_token %}
-                    <button type="submit" class="btn btn-outline-light btn-sm rounded-pill px-3">
-                        <i class="bi bi-box-arrow-right"></i> Logout
-                    </button>
-                </form>
+                {% if user.is_authenticated and user.is_staff %}
+                    <span class="text-white-50 small d-none d-md-inline">
+                        <i class="bi bi-person-circle me-1"></i>{{ user.username }}
+                    </span>
+                    <a class="btn btn-outline-light btn-sm rounded-pill px-3" href="{% url 'donors:list' %}">
+                        <i class="bi bi-speedometer2"></i> Manage
+                    </a>
+                    <a class="btn btn-light btn-sm rounded-pill px-3 fw-semibold" href="{% url 'donors:create' %}">
+                        <i class="bi bi-plus-lg"></i> Add Donor
+                    </a>
+                    <form method="post" action="{% url 'logout' %}" class="m-0">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-outline-light btn-sm rounded-pill px-3">
+                            <i class="bi bi-box-arrow-right"></i> Logout
+                        </button>
+                        </form>
+                    </form>
+                {% else %}
+                    <a class="btn btn-light btn-sm rounded-pill px-3 fw-semibold" href="{% url 'login' %}">
+                        <i class="bi bi-shield-lock"></i> Staff Login
+                    </a>
+                {% endif %}
             </div>
-            {% endif %}
         </div>
     </nav>
 
