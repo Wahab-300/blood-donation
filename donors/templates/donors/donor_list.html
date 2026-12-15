@@ -1,0 +1,122 @@
+{% extends "donors/base.html" %}
+
+{% block title %}Donors | Blood Donation Database{% endblock %}
+
+{% block content %}
+<div class="hero mb-4">
+    <h1 class="fw-bold mb-1">Every drop counts.</h1>
+    <p class="mb-0 opacity-75">Manage registered blood donors in one place.</p>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card stat-card"><div class="card-body d-flex align-items-center gap-3">
+            <div class="stat-icon"><i class="bi bi-people-fill"></i></div>
+            <div><div class="text-muted small">Total Donors</div><div class="fs-3 fw-bold">{{ total_donors }}</div></div>
+        </div></div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card"><div class="card-body d-flex align-items-center gap-3">
+            <div class="stat-icon"><i class="bi bi-heart-pulse-fill"></i></div>
+            <div><div class="text-muted small">Healthy Donors</div><div class="fs-3 fw-bold">{{ healthy_donors }}</div></div>
+        </div></div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card"><div class="card-body d-flex align-items-center gap-3">
+            <div class="stat-icon"><i class="bi bi-droplet-half"></i></div>
+            <div><div class="text-muted small">Blood Groups</div><div class="fs-3 fw-bold">{{ blood_groups }}</div></div>
+        </div></div>
+    </div>
+</div>
+
+<div class="card panel">
+    <div class="d-flex justify-content-between align-items-center p-4 pb-3">
+        <h5 class="fw-bold mb-0">Registered Donors</h5>
+        <a href="{% url 'donors:create' %}" class="btn btn-brand"><i class="bi bi-plus-lg me-1"></i>Add Donor</a>
+    </div>
+
+    <form method="get" class="row g-2 px-4 pb-3">
+        <div class="col-md-6">
+            <input type="text" name="q" value="{{ query }}" class="form-control"
+                   placeholder="Search by name or cell...">
+        </div>
+        <div class="col-md-3">
+            <select name="group" class="form-select">
+                <option value="">All blood groups</option>
+                {% for value, label in group_choices %}
+                    <option value="{{ value }}" {% if value == selected_group %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+            <button type="submit" class="btn btn-brand flex-fill"><i class="bi bi-search me-1"></i>Search</button>
+            <a href="{% url 'donors:list' %}" class="btn btn-light rounded-3">Reset</a>
+        </div>
+    </form>
+
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>ID</th><th>Donor</th><th>Cell</th><th>Blood Group</th>
+                    <th>Day</th><th>Time</th><th>Disease</th><th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for donor in donors %}
+                <tr>
+                    <td class="text-muted">#{{ donor.id }}</td>
+                    <td>
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="avatar">{{ donor.name|first|upper }}</div>
+                            <span class="fw-semibold">{{ donor.name }}</span>
+                        </div>
+                    </td>
+                    <td>{{ donor.cell }}</td>
+                    <td><span class="blood-badge">{{ donor.blood_group }}</span></td>
+                    <td>{{ donor.donation_day|date:"d M Y" }}</td>
+                    <td>{{ donor.donation_time|time:"h:i A" }}</td>
+                    <td>
+                        {% if donor.has_disease %}
+                            <span class="badge text-bg-warning rounded-pill">Yes</span>
+                        {% else %}
+                            <span class="badge text-bg-success rounded-pill">No</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-end">
+                        <a href="{% url 'donors:update' donor.pk %}" class="btn btn-sm btn-outline-secondary rounded-pill px-3">
+                            <i class="bi bi-pencil-square"></i> Edit
+                        </a>
+                        <a href="{% url 'donors:delete' donor.pk %}" class="btn btn-sm btn-outline-danger rounded-pill px-3">
+                            <i class="bi bi-trash3"></i> Delete
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="8" class="text-center py-5 text-muted">
+                        <i class="bi bi-droplet fs-1 d-block mb-2"></i>No donors found.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% if is_paginated %}
+    <nav class="p-3">
+        <ul class="pagination justify-content-center mb-0">
+            {% if page_obj.has_previous %}
+                <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}&{{ querystring }}">Previous</a></li>
+            {% endif %}
+            <li class="page-item disabled">
+                <span class="page-link">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+            </li>
+            {% if page_obj.has_next %}
+                <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}&{{ querystring }}">Next</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+</div>
+{% endblock %}
