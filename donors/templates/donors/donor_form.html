@@ -10,7 +10,7 @@
                 <h3 class="fw-bold mb-1">{% if object %}Edit Donor{% else %}Register Donor{% endif %}</h3>
                 <p class="text-muted mb-4">Fill in the details below.</p>
 
-                <form method="post" novalidate>
+                <form method="post" enctype="multipart/form-data" novalidate>
                     {% csrf_token %}
                     <div class="row g-3">
                         {% for field in form %}

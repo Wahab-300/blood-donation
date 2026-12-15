@@ -68,8 +68,12 @@
                     <td class="text-muted">#{{ donor.id }}</td>
                     <td>
                         <div class="d-flex align-items-center gap-2">
-                            <div class="avatar">{{ donor.name|first|upper }}</div>
-                            <span class="fw-semibold">{{ donor.name }}</span>
+                            {% if donor.photo %}
+                                <img src="{{ donor.photo.url }}" alt="{{ donor.name }}" class="avatar-img">
+                            {% else %}
+                                <div class="avatar">{{ donor.name|first|upper }}</div>
+                            {% endif %}
+                                <span class="fw-semibold">{{ donor.name }}</span>
                         </div>
                     </td>
                     <td>{{ donor.cell }}</td>

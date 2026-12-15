@@ -14,6 +14,7 @@ class DonorForm(forms.ModelForm):
             "donation_time",
             "has_disease",
             "disease_details",
+            "photo",
         ]
         widgets = {
             "donation_day": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
@@ -32,6 +33,7 @@ class DonorForm(forms.ModelForm):
                 widget.attrs["class"] = "form-control"
         self.fields["disease_details"].widget.attrs["rows"] = 3
         self.fields["cell"].widget.attrs["placeholder"] = "03XXXXXXXXX"
+        self.fields["photo"].widget.attrs["accept"] = "image/jpeg,image/png,image/webp"
 
     # If "has disease" is ticked, the details become mandatory.
     def clean(self):

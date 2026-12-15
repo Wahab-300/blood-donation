@@ -133,3 +133,7 @@ MAILERS = {
 LOGIN_URL = "login"
 LOGIN_REDIRECT_URL = "donors:list"
 LOGOUT_REDIRECT_URL = "donors:public"
+
+
+MEDIA_URL = "/media/"  # folder on disk where uploads are saved
+MEDIA_ROOT = BASE_DIR / "media"  # URL prefix the browser uses to fetch them.
