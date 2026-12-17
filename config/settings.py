@@ -137,3 +137,8 @@ LOGOUT_REDIRECT_URL = "donors:public"
 
 MEDIA_URL = "/media/"  # folder on disk where uploads are saved
 MEDIA_ROOT = BASE_DIR / "media"  # URL prefix the browser uses to fetch them.
+
+
+STATIC_ROOT = BASE_DIR / "staticfiles"
+# This is the folder where collectstatic gathers all CSS (yours and the admin's) for the web server.
+# We need it because with DEBUG=False, Django no longer serves static files itself.
